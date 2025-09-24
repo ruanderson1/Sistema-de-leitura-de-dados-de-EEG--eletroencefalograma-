@@ -1,0 +1,270 @@
+
+/* A4C24F verder */
+/* 02C5D6 azul */
+/* 4D7DBF azul mais roxo */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  margin: 0;
+}
+
+.header {
+  text-align:left;
+  justify-items: center;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 30vh;
+  background-color: #714D93;
+  /* margin-bottom: 20px; */
+  background-image: url('utils/imglab.jpg');
+  background-size: cover;        /* Faz a imagem cobrir toda a área */
+  background-position: center;   /* Centraliza a imagem */
+  background-repeat: no-repeat;  /* Evita que a imagem se repita */
+  
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 30vh;
+  background-color: rgba(113, 77, 147, 0.91); /* branco com 50% de transparência */
+  z-index: 1;
+}
+
+.header img {
+  width: 20%;
+  height: auto;
+  z-index: 3;
+  padding: 20px;
+  justify-content:center;
+  display: flex;
+  border: 2px solid rgba(255, 255, 255, 0.2); /* borda sutil */
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); /* efeito borrado externo */
+}
+
+.title{
+  flex-direction: column;
+  z-index: 3;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  height: auto;
+  width: 100%;
+  background-color: #aeff0091;
+  border: 2px solid rgba(190, 189, 189, 0.6); 
+  box-shadow: 0 0 15px rgba(28, 28, 28, 0.3); 
+
+}
+
+
+.title h1 {
+  color: #0e0e0f;
+  z-index: 3;
+  font-size: 3em;
+  margin-top:30px;
+  font-family: 'Poppins', sans-serif;
+  text-shadow: 2px 2px 6px rgba(134, 132, 132, 0.5);
+  font-weight: 600;
+
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: aparecer 1s ease-in forwards;
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subtitle{
+  font-family: 'Montserrat', sans-serif;
+  color: #323232; 
+  text-shadow: 2px 2px 6px rgba(134, 132, 132, 0.5);
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-align: center;
+  margin-top: 0px;
+  padding-top: 0px;
+  letter-spacing: 1px;
+
+}
+
+input {
+  padding: 5px;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+/* .buttons button {
+  padding: 10px 15px;
+  margin: 10px 5px;
+  font-size: 16px;
+} */
+
+#status {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+canvas {
+  display: none; /* Initially hidden */
+  margin: 20px auto;
+  border: 1px solid #ccc;
+  background: white;
+  /* display: none;  */
+
+}
+
+.heatmap-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+  /* display: none;  */
+
+}
+
+#eegChart {
+  width: 100%;   
+  /* height: 300px; altura fixa */
+  display: block;
+  margin: 20px auto;
+  border: 1px solid #ccc;
+  background: white;
+  display: none; 
+
+}
+
+
+
+#log table {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#log th, #log td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+#log th {
+  background-color: #0050b3;
+  color: white;
+  font-weight: bold;
+}
+
+#log tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#log tr:hover {
+  background-color: #e6f0ff;
+}
+
+.containergeral {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;    /* Centraliza horizontalmente */
+  align-items: center;        /* Centraliza verticalmente */
+  width: 100%;
+  margin: 50px 0;             /* Espaço acima e abaixo */
+  gap: 40px;                  /* Espaço entre os blocos (opcional) */
+}
+
+.subConteinerIMG {
+  width: fit-content;
+  height: fit-content;
+}
+
+.headsetImg {
+  width: 80vh;   /* ou % se quiser responsivo */
+  height: auto;
+  padding-right: 50px;
+}
+
+
+
+.subConteiner1 {
+  padding: 30px;
+  background: rgba(113, 77, 147, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(113, 77, 147, 0.3);
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.subConteiner1 h3, 
+.subConteiner1 h2 {
+  text-align: center;
+  color: #3a255e;
+}
+
+.subConteiner1 label {
+  font-weight: bold;
+  color: #3a255e;
+  margin-bottom: 5px;
+}
+
+
+.subConteiner1 input[type="text"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+
+
+.buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: #714d93;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+
+
+
+
+.buttons button:hover {
+  background-color: #5e3e7b;
+}
+
+#status {
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #714d93;
+}
+
+

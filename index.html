@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>EEG com Emotiv</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="header">
+    <div class="overlay"></div>
+    <img class="imglim" src="utils/imglim.png" alt="Logo" class="logo" />
+    
+  </div>
+
+  <div class="title">
+      <h1>Coleta de EEG Insight </h1>
+      <h2 class="subtitle">Coleta e análise de dados de EEG usando dispositivos Emotiv</h2>
+    </div>
+
+
+  <div class="containergeral">
+
+  <div class="subConteiner1">
+    <h3>Iniciar coleta</h3>
+  <label for="filename">Nome do Arquivo:</label>
+  <input type="text" id="filename" value="eeg_coleta" />
+
+  <div class="buttons">
+    <button onclick="startEEG()">Iniciar Gravação</button>
+    <button onclick="stopEEG()" disabled id="stopBtn">Parar Gravação</button>
+    <button onclick="downloadCSV()">📥 Baixar CSV</button>
+  </div>
+
+  <div id="status">⏸️ Parado</div>
+  <h2>📊 Gráficos Pós-Gravação</h2>
+  <button onclick="renderExtraCharts()">Mostrar Gráficos</button>
+  </div>
+
+  <div class="subConteinerIMG">
+    <img src="utils/headset.png" alt="headset" class="headsetImg" />
+  </div>
+
+ 
+  </div>
+
+  <div>
+  <canvas id="eegChart" ></canvas>
+
+  <canvas id="lineChart" width="800" height="400"></canvas>
+  <canvas id="chartChannelBand" style="width:100%; max-height:400px;"></canvas>
+  <canvas id="chartRegionBand" style="width:100%; max-height:400px; margin-top: 40px;"></canvas>
+  <canvas id="barChart" width="800" height="400"></canvas>
+  <div class="heatmap-container">
+    <canvas id="heatmapCanvas" width="800" height="400"></canvas>
+    <canvas id="heatmapLegend" width="300" height="80"></canvas>
+  </div>
+  <canvas id="pcaChart" width="800" height="400" style="display: none;"></canvas>
+  <canvas id="radarChart" width="800" height="400" style="display: none;"></canvas>
+  <canvas id="bandChart" width="800" height="400" style="display: none;"></canvas>
+  <div id="log" ></div>
+
+  </div>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html> 
+
+
+
+
